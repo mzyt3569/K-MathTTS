@@ -2,47 +2,49 @@
 
 ## Installation
 
-1. Conda 환경 생성 및 패키지 설치:
-    ```sh
-    conda create -n itex python=3.12
-    pip install -r requirements.txt
-    ```
+1. Create a Conda environment and install packages:
+   ```sh
+   conda create -n itex python=3.12
+   conda activate itex
+   pip install -r requirements.txt
+   ```
 
-2. Tesseract 설치:
-    - **Windows**: [설치 링크](https://github.com/UB-Mannheim/tesseract/wiki)에서 설치 후, PATH에 추가합니다.
-    - **Linux**: 다음 명령어를 사용하여 설치합니다.
-        ```sh
-        apt-get install tesseract-ocr
-        ```
+2. Install Tesseract:
+   - **Windows**: Install from the [official UB Mannheim builds](https://github.com/UB-Mannheim/tesseract/wiki) and add it to your **PATH**.
+   - **Linux**:
+     ```sh
+     sudo apt-get install tesseract-ocr
+     ```
 
 ## How to Use
 
-1. 기본 사용법:
-    ```sh
-    python Inference.py -i /source_directory -o /output_directory -d /database_directory_for_rag --debug --full
-    ```
+1. Basic CLI:
+   ```sh
+   python Inference.py -i /source_directory -o /output_directory -d /database_directory_for_rag --debug --full
+   ```
 
-2. 추가 옵션:
-    - RAG 사용: `--rag` 옵션 추가(다만, RAG가 조금 불안정한 부분이 있습니다.)
-    - 단계 확인: `--debug` 옵션 추가 (CSV 파일 생성, logs/steps.csv로 저장됩니다.)
-    - 음성 생성: `--full` 옵션 추가 (MP3 파일 생성)
+2. Additional options:
+   - **Use RAG**: add `--rag` (note: RAG is somewhat unstable at the moment).
+   - **Inspect steps**: add `--debug` (generates CSV logs at `logs/steps.csv`).
+   - **Generate speech**: add `--full` (creates MP3 files).
 
-3. 웹 데모 실행:
-    ```sh
-    python web_launcher.py
-    ```
-    - 이 웹 데모는 RAG를 사용하지 않으며, 음성을 생성하지 않습니다.
-    - RAG를 사용하려면, 16번째 줄의 `False`를 `True`로 바꾸시고, db의 경로도 기본 경로가 아니라면 추가로 지정해주세요.
-    - Gradio를 사용하였습니다.
-  
-4. Usage Instructions
+3. Run the web demo:
+   ```sh
+   python web_launcher.py
+   ```
+   - The web demo does **not** use RAG and does **not** generate speech.
+   - To enable RAG, change line 16 from `False` to `True` and set the DB path if you’re not using the default.
+   - Built with Gradio. *(To create a public link, launch with `share=True`.)*
 
-    각 함수에 쉽게 판별할 수 있는 주석이 첨부되어 있습니다.
+4. Code comments
+   - Each function includes clear comments to help you identify its purpose quickly.
 
 ## Other Information
-- 각 스텝 별 output은 logs의 csv파일들을 참조해주세요.
-- **OCR**: 이미지를 받아 JSON 구조 파일 생성
-- **Parser**: 분수와 부등호 분리
-- **Translator**: LaTeX 번역
-- **Merger**: LaTeX 병합
+
+- Per-step outputs are saved as CSV files under `logs/`.
+- **OCR**: Takes an image and produces a JSON-structured file.
+- **Parser**: Splits fractions and inequality symbols.
+- **Translator**: Converts content to LaTeX.
+- **Merger**: Merges LaTeX outputs.
+
 
