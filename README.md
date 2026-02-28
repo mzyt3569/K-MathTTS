@@ -4,8 +4,8 @@
 
 1. Create a Conda environment and install packages:
    ```sh
-   conda create -n itex python=3.12
-   conda activate itex
+   conda create -n kmath python=3.12
+   conda activate kmath
    pip install -r requirements.txt
    ```
 
